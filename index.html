@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Election Years</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-top: 40px;
+            font-size: 2.5em;
+            letter-spacing: 2px;
+        }
+        #years-list {
+            max-width: 400px;
+            margin: 40px auto;
+            padding: 0;
+            list-style: none;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(44, 62, 80, 0.08);
+        }
+        #years-list li {
+            padding: 18px 24px;
+            border-bottom: 1px solid #eaeaea;
+            font-size: 1.2em;
+            color: #34495e;
+            transition: background 0.2s;
+        }
+        #years-list li:last-child {
+            border-bottom: none;
+        }
+        #years-list li:hover {
+            background: #f0f6fb;
+        }
+    </style>
+</head>
+<body>
+    <h1>Election Years</h1>
+    <ul id="years-list"></ul>
+    <script src="app.js"></script>
+    <script>
+        // Ensure window.electionYears is defined
+        const list = document.getElementById('years-list');
+        if (window.electionYears && window.electionYears.length > 0) {
+            window.electionYears.forEach(year => {
+                const li = document.createElement('li');
+                li.textContent = year;
+                list.appendChild(li);
+            });
+        } else {
+            const li = document.createElement('li');
+            li.textContent = 'No election years available.';
+            list.appendChild(li);
+        }
+    </script>
+</body>
+</html>
